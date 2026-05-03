@@ -322,3 +322,26 @@ pre {
     align-items: center;
     gap: 0.5rem;
 }
+
+/* Split View Layout */
+@media (min-width: 1024px) {
+    .container.wide-mode {
+        max-width: 1400px;
+        transition: max-width 0.3s ease;
+    }
+
+    .main-content.split-view {
+        display: grid;
+        grid-template-columns: 450px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .main-content.split-view .output-area {
+        margin-top: 0;
+    }
+
+    .main-content.split-view textarea {
+        min-height: calc(100vh - 300px); /* Make textarea stretch on desktop */
+    }
+}

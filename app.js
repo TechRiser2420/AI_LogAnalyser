@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const rawFallback = document.getElementById('rawFallback');
     const rawFallbackContent = document.getElementById('rawFallbackContent');
     const ragStatus = document.getElementById('ragStatus');
+    const mainContent = document.querySelector('.main-content');
+    const appContainer = document.querySelector('.container');
 
     // State
     let extractor = null;
@@ -218,6 +220,8 @@ Logs:
 
     function renderResults(data) {
         outputArea.classList.remove('hidden');
+        mainContent.classList.add('split-view');
+        appContainer.classList.add('wide-mode');
         cardsGrid.innerHTML = '';
         rawFallback.classList.add('hidden');
 
@@ -271,6 +275,8 @@ Logs:
     }
 
     function showError(msg) {
+        mainContent.classList.remove('split-view');
+        appContainer.classList.remove('wide-mode');
         if (typeof msg === 'object' && msg.rawResponse) {
             errorMessage.textContent = msg.message;
             errorMessage.classList.remove('hidden');
