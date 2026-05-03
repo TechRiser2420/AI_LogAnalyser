@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Log Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>AI Log Analyzer</h1>
+            <p>Paste logs and instantly find root cause</p>
+        </header>
+
+
+
+        <main class="main-content">
+            <div class="input-area">
+                <div id="ragStatus" class="rag-status hidden">Initializing local AI RAG engine...</div>
+                <textarea id="logInput" placeholder="Paste your logs here..."></textarea>
+                <div class="button-group">
+                    <button id="analyzeBtn" class="btn primary-btn">
+                        <span class="btn-text">Analyze Logs</span>
+                        <span class="spinner hidden" id="loadingSpinner"></span>
+                    </button>
+                    <input type="file" id="fileInput" class="hidden" accept=".log,.txt,text/*">
+                    <button id="uploadBtn" class="btn secondary-btn">Upload File</button>
+                    <button id="sampleBtn" class="btn secondary-btn">Load Sample Logs</button>
+                    <button id="regenerateBtn" class="btn secondary-btn hidden">Regenerate</button>
+                </div>
+                <div id="errorMessage" class="error-message hidden"></div>
+            </div>
+
+            <div id="outputArea" class="output-area hidden">
+                <div class="cards-grid" id="cardsGrid">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Fallback for parsing failure -->
+                <div id="rawFallback" class="card hidden">
+                    <div class="card-header">
+                        <h2>Raw Response Fallback</h2>
+                        <button class="copy-btn" data-target="rawFallbackContent">Copy</button>
+                    </div>
+                    <pre id="rawFallbackContent"></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
