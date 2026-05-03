@@ -1,0 +1,28 @@
+{
+  "name": "ai-log-analyser",
+  "version": "1.0.0",
+  "description": "AI-powered log analyzer with RAG engine",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechRiser2420/AI_LogAnalyser.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/TechRiser2420/AI_LogAnalyser/issues"
+  },
+  "homepage": "https://github.com/TechRiser2420/AI_LogAnalyser#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "serve": "^14.2.6"
+  }
+}
