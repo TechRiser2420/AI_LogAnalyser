@@ -59,6 +59,7 @@ Instructions:
 * Infer root causes based on log patterns and the provided company documentation
 * Keep responses concise
 * Do NOT include any text outside JSON
+* ALWAYS provide a detailed "fix", even if it is just a general troubleshooting step.
 
 Return JSON in this exact format:
 {
@@ -131,12 +132,18 @@ Logs:
     regenerateBtn.addEventListener('click', () => performAnalysis());
 
     async function performAnalysis() {
-        const logs = logInput.value.trim();
+        const rawLogs = logInput.value.trim();
 
-        if (!logs) {
+        if (!rawLogs) {
             showError("Please paste some logs to analyze.");
             return;
         }
+
+        // Prevent API 400 errors by truncating extremely long log files
+        // We take the last 15,000 characters (usually where the error is)
+        const logs = rawLogs.length > 15000
+            ? "... [LOGS TRUNCATED DUE TO SIZE] ...\n" + rawLogs.slice(-15000)
+            : rawLogs;
 
         hideError();
         setLoading(true);
@@ -231,6 +238,9 @@ Logs:
         if (lowerSev.includes('low')) severityClass = 'badge-low';
         else if (lowerSev.includes('medium')) severityClass = 'badge-medium';
         else if (lowerSev.includes('high')) severityClass = 'badge-high';
+
+        data.fix = data.fix || "No specific fix could be determined from the logs. Please review the root cause and investigate further.";
+        data.rootCause = data.rootCause || "Unknown root cause.";
 
         const sections = [
             { id: 'severity', title: 'Severity Level', content: `<span class="badge ${severityClass}">${escapeHTML(rawSeverity)}</span>`, fullWidth: false },

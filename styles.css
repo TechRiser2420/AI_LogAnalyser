@@ -342,6 +342,7 @@ pre {
     }
 
     .main-content.split-view textarea {
-        min-height: calc(100vh - 300px); /* Make textarea stretch on desktop */
+        min-height: calc(100vh - 300px);
+        /* Make textarea stretch on desktop */
     }
 }
